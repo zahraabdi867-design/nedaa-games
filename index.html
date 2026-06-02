@@ -1,0 +1,578 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقه فارسی ششم درس ۸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe4f3 25%, #ffd4f0 50%, #e8d4ff 75%, #d4e4ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 25px;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 3px solid #ff69b4;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        h1 {
+            color: #ff1493;
+            margin-bottom: 15px;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        h2 {
+            color: #ff69b4;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        .designer {
+            color: #9370db;
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #ff1493;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            font-size: 16px;
+            text-align: center;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ff1493;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .question-container {
+            text-align: right;
+            margin-bottom: 25px;
+        }
+
+        .question {
+            color: #ff1493;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: linear-gradient(135deg, #fff0f8, #ffe4f3);
+            border: 3px solid #ff69b4;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+            text-align: right;
+        }
+
+        .option:hover {
+            background: linear-gradient(135deg, #ffe4f3, #ffd4f0);
+            transform: translateX(-5px);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border-color: #ff1493;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #98fb98, #90ee90);
+            color: #006400;
+            border: 3px solid #32cd32;
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #fff9c4, #ffeb3b);
+            color: #f57f17;
+            border: 3px solid #fbc02d;
+        }
+
+        .progress {
+            color: #9370db;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .report-card {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+        }
+
+        .score-number {
+            font-size: 60px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .score-text {
+            font-size: 20px;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .report-details {
+            background: linear-gradient(135deg, #fff0f8, #ffe4f3);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 3px solid #ff69b4;
+        }
+
+        .report-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 2px dashed #ff69b4;
+            font-size: 18px;
+        }
+
+        .report-row:last-child {
+            border-bottom: none;
+        }
+
+        .report-label {
+            color: #ff1493;
+            font-weight: bold;
+        }
+
+        .report-value {
+            color: #9370db;
+            font-weight: bold;
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, #e8d4ff, #d4e4ff);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 20px;
+            color: #9370db;
+            font-weight: bold;
+            border: 3px solid #9370db;
+            line-height: 1.8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .flower {
+                display: none;
+            }
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="flowers-container"></div>
+
+    <!-- صفحه شروع -->
+    <div id="start-page" class="container">
+        <h1>🌸 مسابقه فارسی ششم درس ۸ 🌸</h1>
+        <h2>دریاقلی و شهید تندگویان</h2>
+        <p class="designer">طراح: زهرا عبدی</p>
+        
+        <div class="input-group">
+            <label for="firstName">نام:</label>
+            <input type="text" id="firstName" placeholder="نام خود را وارد کنید">
+        </div>
+        
+        <div class="input-group">
+            <label for="lastName">نام خانوادگی:</label>
+            <input type="text" id="lastName" placeholder="نام خانوادگی خود را وارد کنید">
+        </div>
+        
+        <button id="startBtn" disabled>شروع مسابقه 🌺</button>
+    </div>
+
+    <!-- صفحه سوالات -->
+    <div id="quiz-page" class="container hidden">
+        <p class="progress">سوال <span id="currentQ">1</span> از <span id="totalQ">11</span></p>
+        
+        <div class="question-container">
+            <p class="question" id="questionText"></p>
+            <div class="options" id="optionsContainer"></div>
+        </div>
+        
+        <div id="feedback" class="feedback hidden"></div>
+        
+        <button id="nextBtn" class="hidden">سوال بعدی 🌷</button>
+    </div>
+
+    <!-- صفحه کارنامه -->
+    <div id="report-page" class="container hidden">
+        <h1>🎉 کارنامه شما 🎉</h1>
+        
+        <div class="score-circle">
+            <div class="score-number" id="finalScore">0</div>
+            <div class="score-text">از ۱۱</div>
+        </div>
+        
+        <div class="report-details">
+            <div class="report-row">
+                <span class="report-label">نام و نام خانوادگی:</span>
+                <span class="report-value" id="studentName"></span>
+            </div>
+            <div class="report-row">
+                <span class="report-label">تعداد پاسخ صحیح:</span>
+                <span class="report-value" id="correctCount">0</span>
+            </div>
+            <div class="report-row">
+                <span class="report-label">تعداد پاسخ غلط:</span>
+                <span class="report-value" id="incorrectCount">0</span>
+            </div>
+            <div class="report-row">
+                <span class="report-label">درصد موفقیت:</span>
+                <span class="report-value" id="percentage">0%</span>
+            </div>
+        </div>
+        
+        <div class="final-message" id="finalMessage"></div>
+        
+        <button onclick="window.print()">چاپ کارنامه 🖨️</button>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "۱. کدام گزینه هم‌معنی کلمه «شجاعت» است؟",
+                options: ["الف) ترس و هراس", "ب) دلاوری و جسارت", "ج) ضعف و سستی", "د) تردید و شک"],
+                correct: 1
+            },
+            {
+                q: "۲. ضرب‌المثل «هر که بامش بیش، برفش بیشتر» در این درس به چه معناست؟",
+                options: ["الف) هر کس خانه بزرگ‌تری دارد، برف بیشتری می‌بیند", "ب) هر کس مسئولیت بیشتری دارد، مشکلات بیشتری هم دارد", "ج) هر کس ثروتمندتر است، خوشبخت‌تر است", "د) هر کس قوی‌تر است، دشمنان کمتری دارد"],
+                correct: 1
+            },
+            {
+                q: "۳. املای کدام کلمه در جمله زیر غلط است؟ «شهید تندگویان با افتخار از میهنش دفاع کرد.»",
+                options: ["الف) شهید", "ب) افتخار", "ج) میهنش", "د) همه صحیح است"],
+                correct: 3
+            },
+            {
+                q: "۴. کدام گزینه هم‌معنی واژه «دلاور» است؟",
+                options: ["الف) ترسو", "ب) شجاع", "ج) ضعیف", "د) بی‌تفاوت"],
+                correct: 1
+            },
+            {
+                q: "۵. در جمله «محمد؛ دریاقلی شجاعی بود.» کدام علامت نگارشی اشتباه به کار رفته است؟",
+                options: ["الف) نقطه ویرگول (؛) باید ویرگول (،) باشد", "ب) نقطه (.) باید علامت تعجب (!) باشد", "ج) همه علائم صحیح است", "د) باید دو نقطه (:) به کار می‌رفت"],
+                correct: 0
+            },
+            {
+                q: "۶. کدام کلمه در جمله زیر غلط نوشته شده است؟ «دفاع از وطن وضیفه همه ماست.»",
+                options: ["الف) دفاع", "ب) وطن", "ج) وضیفه", "د) همه صحیح است"],
+                correct: 2
+            },
+            {
+                q: "۷. هم‌معنی عبارت «به شهادت رسیدن» کدام است؟",
+                options: ["الف) زنده ماندن", "ب) جان باختن در راه دفاع از میهن", "ج) فرار از جنگ", "د) بازگشت از جبهه"],
+                correct: 1
+            },
+            {
+                q: "۸. در جمله‌ی زیر: «دریاقلی ( ) رکاب بزن ( ) یا علی بگو» به ترتیب، داخل پرانتزها چه علائم نگارشی باید قرار گیرد؟",
+                options: ["الف) ! ، ،", "ب) . ، ؟", "ج) ؛ ؛ !"],
+                correct: 0
+            },
+            {
+                q: "۹. هم‌معنی کلمه «الکن» کدام است؟",
+                options: ["الف) شجاع", "ب) کسی که زبانش در صحبت کردن گیر می‌کند", "ج) دلاور", "د) فداکار"],
+                correct: 1
+            },
+            {
+                q: "۱۰. کدام گزینه هم‌معنی واژه «ایثار» نیست؟",
+                options: ["الف) فداکاری", "ب) از خود گذشتگی", "ج) خودخواهی", "د) نوع‌دوستی"],
+                correct: 2
+            },
+            {
+                q: "۱۱. نویسنده درس «دریاقلی» که بود؟",
+                options: ["الف) محمدرضا ترکی", "ب) شهید تندگویان", "ج) هیچ‌کدام", "د) هر دو"],
+                correct: 0
+            }
+        ];
+
+        const encouragingMessages = [
+            "آفرین! عالی بود! 🌟",
+            "درست است! تو واقعاً باهوشی! 🎉",
+            "بسیار عالی! همینطور ادامه بده! 💖",
+            "دقیقاً درست! فوق‌العاده‌ای! 🌺",
+            "چه هوشمند! پاسخ کاملاً صحیح است! 🌸",
+            "واو! تو استادی! 🌷",
+            "عالی! روی تو حساب می‌کنم! 💐",
+            "آفرین دختر خوب! همینطور پیش برو! 🦋"
+        ];
+
+        const motivationalMessages = [
+            "اشکالی نداره! تو می‌تونی بهتر از این باشی! 💪",
+            "نگران نباش! مرحله بعدی رو خوب جواب می‌دی! 🌈",
+            "همه اشتباه می‌کنن! مهم اینه که یاد بگیریم! 🌟",
+            "باور دارم که سوال بعدی رو درست جواب می‌دی! 💖",
+            "اشکالی نداره عزیزم! بعدی رو حتماً درست می‌کنی! 🌸",
+            "یادگیری از اشتباهات خودمون ماهامون قوی‌تر می‌کنه! 🦋",
+            "نا امید نشو! تو خیلی باهوشی! 🌺",
+            "این یکی رو یاد گرفتی! بعدی رو حتماً درست می‌کنی! 🌷"
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let studentName = "";
+        let selectedOption = -1;
+
+        // ایجاد گل‌های متحرک
+        function createFlowers() {
+            const flowers = ['🌸', '🌺', '🌷', '🌹', '💐', '🌼', '🏵️', '💮'];
+            const container = document.getElementById('flowers-container');
+            
+            for (let i = 0; i < 20; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                flower.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(flower);
+            }
+        }
+
+        // فعال‌سازی دکمه شروع
+        document.getElementById('firstName').addEventListener('input', checkInputs);
+        document.getElementById('lastName').addEventListener('input', checkInputs);
+
+        function checkInputs() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            document.getElementById('startBtn').disabled = !(firstName && lastName);
+        }
+
+        // شروع مسابقه
+        document.getElementById('startBtn').addEventListener('click', function() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            studentName = firstName + ' ' + lastName;
+            
+            document.getElementById('start-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.remove('hidden');
+            
+            loadQuestion();
+        });
+
+        // بارگذاری سوال
+        function loadQuestion() {
+            selectedOption = -1;
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            document.getElementById('totalQ').textContent = questions.length;
+            document.getElementById('questionText').textContent = questions[currentQuestion].q;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            questions[currentQuestion].options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        // انتخاب گزینه
+        function selectOption(index) {
+            if (selectedOption !== -1) return;
+            
+            selectedOption = index;
+            const options = document.querySelectorAll('.option');
+            options[index].classList.add('selected');
+            
+            checkAnswer();
+        }
+
+        // بررسی پاسخ
+        function checkAnswer() {
+            const feedback = document.getElementById('feedback');
+            const isCorrect = selectedOption === questions[currentQuestion].correct;
+            
+            if (isCorrect) {
+                score++;
+                feedback.className = 'feedback correct';
+                feedback.textContent = encouragingMessages[Math.floor(Math.random() * encouragingMessages.length)];
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
+            }
+            
+            feedback.classList.remove('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        // سوال بعدی
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showReport();
+            }
+        });
+
+        // نمایش کارنامه
+        function showReport() {
+            document.getElementById('quiz-page').classList.add('hidden');
+            document.getElementById('report-page').classList.remove('hidden');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            document.getElementById('studentName').textContent = studentName;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('incorrectCount').textContent = questions.length - score;
+            document.getElementById('percentage').textContent = percentage + '%';
+            
+            let message = '';
+            if (score === 11) {
+                message = '🎉 عالی! تو واقعاً استاد فارسی هستی! نمره کامل گرفتی! افتخار می‌کنم بهت! 🌟';
+            } else if (score >= 9) {
+                message = '💖 فوق‌العاده! عملکرد تو خیلی خوب بود! کمی تمرین بیشتر و کامل می‌شی! 🌸';
+            } else if (score >= 7) {
+                message = '🌺 خوب بود! با کمی مطالعه بیشتر می‌تونی نمره کاملت کنی! 💪';
+            } else if (score >= 5) {
+                message = '🌷 خوب شروع کردی! پیشنهاد می‌کنم درس رو یک بار دیگه مرور کنی! 📚';
+            } else {
+                message = '🌈 نگران نباش! همه ما یاد می‌گیریم! درس رو دوباره بخون و مطمئنم دفعه بعد خیلی بهتر می‌شی! 💕';
+            }
+            
+            document.getElementById('finalMessage').textContent = message;
+        }
+
+        // اجرای اولیه
+        createFlowers();
+    </script>
+</body>
+</html>
